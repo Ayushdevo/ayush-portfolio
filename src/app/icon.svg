@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ayush Tiwari Avatar">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E5DF2" />
+      <stop offset="55%" stop-color="#1B43C6" />
+      <stop offset="100%" stop-color="#122E8F" />
+    </linearGradient>
+
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#769BFF" stop-opacity="0.44" />
+      <stop offset="68%" stop-color="#1B43C6" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="skinFace" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#EAB68A" />
+      <stop offset="52%" stop-color="#DC9F71" />
+      <stop offset="100%" stop-color="#C8875A" />
+    </linearGradient>
+
+    <radialGradient id="foreheadGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FCE0C3" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FCE0C3" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E26D5A" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#E26D5A" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="skinNeck" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#A86842" />
+      <stop offset="100%" stop-color="#C8885C" />
+    </linearGradient>
+
+    <linearGradient id="hairGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#2D3348" />
+      <stop offset="48%" stop-color="#181A24" />
+      <stop offset="100%" stop-color="#0E1017" />
+    </linearGradient>
+
+    <linearGradient id="shirtGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#232630" />
+      <stop offset="100%" stop-color="#101216" />
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112" />
+    </clipPath>
+
+    <clipPath id="mouthClip">
+      <path d="M 210 307 Q 256 318 302 307 Q 295 350 256 352 Q 217 350 210 307 Z" />
+    </clipPath>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0B1B57" flood-opacity="0.32" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircleClip)">
+    <!-- Cobalt editorial backdrop -->
+    <rect width="512" height="512" fill="url(#bgGrad)" />
+    <circle cx="256" cy="210" r="248" fill="url(#bgGlow)" />
+    <circle cx="256" cy="256" r="218" fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="3" />
+
+    <!-- Character group -->
+    <g filter="url(#softShadow)">
+      <!-- Shoulders / Minimal dark crew/hoodie -->
+      <path d="M 88 520 C 96 426, 152 384, 214 374 L 298 374 C 360 384, 416 426, 424 520 Z" fill="url(#shirtGrad)" />
+      <!-- Subtle soft shoulder rim sheen -->
+      <path d="M 106 492 C 118 436, 160 400, 206 390" fill="none" stroke="#4D5368" stroke-width="5" stroke-linecap="round" opacity="0.52" />
+      <path d="M 406 492 C 394 436, 352 400, 306 390" fill="none" stroke="#4D5368" stroke-width="5" stroke-linecap="round" opacity="0.36" />
+
+      <!-- Crisp off-white crew tee neckline -->
+      <path d="M 206 376 Q 256 434 306 376 L 292 368 Q 256 408 220 368 Z" fill="#F6F5F0" />
+
+      <!-- Neck -->
+      <path d="M 222 330 L 222 384 Q 256 412 290 384 L 290 330 Z" fill="url(#skinNeck)" />
+      <!-- Cast chin shadow on neck -->
+      <ellipse cx="256" cy="350" rx="33" ry="18" fill="#8C5332" opacity="0.32" />
+
+      <!-- Back hair tucked strictly above ear midlines -->
+      <path d="M 148 214 C 142 142, 178 86, 256 86 C 334 86, 370 142, 364 214 Z" fill="#11131B" />
+
+      <!-- Left & Right Ears -->
+      <g>
+        <ellipse cx="150" cy="242" rx="22" ry="30" transform="rotate(-7 150 242)" fill="#D29164" />
+        <ellipse cx="153" cy="244" rx="9.5" ry="15" transform="rotate(-7 153 244)" fill="#B16E47" opacity="0.62" />
+        <ellipse cx="362" cy="242" rx="22" ry="30" transform="rotate(7 362 242)" fill="#D29164" />
+        <ellipse cx="359" cy="244" rx="9.5" ry="15" transform="rotate(7 359 244)" fill="#B16E47" opacity="0.62" />
+      </g>
+
+      <!-- Head / Face contour -->
+      <path d="M 157 214
+               C 155 144, 198 118, 256 118
+               C 314 118, 357 144, 355 214
+               C 355 276, 336 322, 306 348
+               C 286 364, 272 370, 256 370
+               C 240 370, 226 364, 206 348
+               C 176 322, 157 276, 157 214 Z"
+            fill="url(#skinFace)" />
+
+      <!-- Soft radial forehead glow & cheek blushes -->
+      <ellipse cx="256" cy="186" rx="64" ry="30" fill="url(#foreheadGlow)" />
+      <ellipse cx="192" cy="280" rx="32" ry="20" fill="url(#cheekBlush)" />
+      <ellipse cx="320" cy="280" rx="32" ry="20" fill="url(#cheekBlush)" />
+
+      <!-- Soft hair cast shadow on forehead -->
+      <path d="M 164 202 C 186 168, 224 152, 268 150 C 306 148, 336 164, 350 198 C 332 174, 302 162, 264 162 C 224 162, 188 178, 164 204 Z" fill="#9E5E3B" opacity="0.24" />
+
+      <!-- Styled modern animated hair with clean tapered sideburns & playful wave tuft -->
+      <path d="M 155 244
+               C 150 238, 147 224, 145 206
+               C 140 162, 150 118, 180 90
+               C 202 68, 234 56, 268 60
+               C 296 64, 318 74, 330 82
+               C 318 78, 306 78, 298 80
+               C 332 82, 356 102, 366 136
+               C 374 164, 373 196, 367 218
+               C 363 236, 359 242, 355 244
+               C 351 244, 349 234, 348 214
+               C 346 184, 334 164, 312 154
+               C 290 144, 262 142, 232 149
+               C 204 156, 178 172, 166 198
+               C 162 210, 161 232, 159 242
+               C 158 245, 156 245, 155 244 Z"
+            fill="url(#hairGrad)" />
+
+      <!-- Sculpted front hair swoop layers & sheen -->
+      <path d="M 186 112 C 216 78, 272 68, 322 92 C 284 90, 244 98, 210 124 C 198 134, 188 126, 186 112 Z" fill="#2A3147" opacity="0.88" />
+      <path d="M 206 144 C 242 124, 288 122, 328 142 C 296 140, 262 144, 224 158 C 210 163, 198 156, 206 144 Z" fill="#171923" />
+      <path d="M 218 88 Q 256 71 294 82" fill="none" stroke="#64749C" stroke-width="6" stroke-linecap="round" opacity="0.46" />
+
+      <!-- Eyebrows (warm friendly lift) -->
+      <path d="M 184 210 Q 208 197 232 206" fill="none" stroke="#1B1B24" stroke-width="11" stroke-linecap="round" />
+      <path d="M 280 206 Q 304 197 328 210" fill="none" stroke="#1B1B24" stroke-width="11" stroke-linecap="round" />
+
+      <!-- Expressive sparkling cartoon eyes -->
+      <g>
+        <ellipse cx="209" cy="240" rx="18" ry="20" fill="#16161F" />
+        <ellipse cx="209" cy="242" rx="14" ry="15" fill="#32231E" opacity="0.32" />
+        <circle cx="215" cy="233" r="6.5" fill="#FFFFFF" />
+        <circle cx="202" cy="246" r="2.8" fill="#FFFFFF" opacity="0.72" />
+      </g>
+      <g>
+        <ellipse cx="303" cy="240" rx="18" ry="20" fill="#16161F" />
+        <ellipse cx="303" cy="242" rx="14" ry="15" fill="#32231E" opacity="0.32" />
+        <circle cx="309" cy="233" r="6.5" fill="#FFFFFF" />
+        <circle cx="296" cy="246" r="2.8" fill="#FFFFFF" opacity="0.72" />
+      </g>
+
+      <!-- Minimal cute curved nose -->
+      <path d="M 255 248 C 254 264, 246 275, 250 281 C 254 286, 263 284, 265 279" fill="none" stroke="#A96842" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="255" cy="276" rx="4" ry="2.2" fill="#FCE0C3" opacity="0.52" />
+
+      <!-- Warm friendly smile -->
+      <path d="M 210 307 Q 256 318 302 307 Q 295 350 256 352 Q 217 350 210 307 Z" fill="#70282A" />
+      <g clip-path="url(#mouthClip)">
+        <rect x="204" y="302" width="104" height="21" rx="5" fill="#FFFFFF" />
+        <ellipse cx="256" cy="347" rx="31" ry="17" fill="#E06E6E" />
+      </g>
+      <path d="M 208 306 Q 256 318 304 306" fill="none" stroke="#8C4835" stroke-width="3.2" stroke-linecap="round" opacity="0.45" />
+      <path d="M 201 303 Q 205 307 209 305" fill="none" stroke="#A56442" stroke-width="3.6" stroke-linecap="round" opacity="0.62" />
+      <path d="M 311 303 Q 307 307 303 305" fill="none" stroke="#A56442" stroke-width="3.6" stroke-linecap="round" opacity="0.62" />
+
+      <!-- Subtle chin contour highlight -->
+      <path d="M 244 361 Q 256 365 268 361" fill="none" stroke="#A66743" stroke-width="2.6" stroke-linecap="round" opacity="0.35" />
+    </g>
+  </g>
+</svg>
