@@ -100,8 +100,8 @@ export const SITE = {
   linkedinHandle: "in/ayus-tiwari",
   kaggle: "https://www.kaggle.com/ayushtiwariiitg",
   resumePath: "/resume",
-  // Update this once your new domain is connected (used for metadata, sitemap & OG tags)
-  siteUrl: "https://ayushtiwari.tech",
+  // Primary live domain (used across metadata, JSON-LD, sitemap, robots, llms.txt & API dossier)
+  siteUrl: "https://ayushtiwari.cv",
   lastUpdated: "December 2026",
 } as const;
 

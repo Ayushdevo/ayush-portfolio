@@ -96,9 +96,9 @@ for (const m of logoMatches) {
   }
 }
 
-// 7. Placeholder URL reminder
+// 7. Ensure retired domain does not regress as primary siteUrl
 if (portfolioData.includes('siteUrl: "https://ayushtiwari.tech"')) {
-  warnings.push("SITE.siteUrl still points to ayushtiwari.tech — update when launching your new domain.");
+  errors.push("SITE.siteUrl regressed to retired domain ayushtiwari.tech — keep https://ayushtiwari.cv.");
 }
 
 console.log(`Scanned ${srcFiles.length} source files.`);
