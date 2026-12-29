@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/data/portfolio";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -133,6 +134,7 @@ export default function RootLayout({
         />
         {children}
         <CommandPalette />
+        <Analytics />
       </body>
     </html>
   );
