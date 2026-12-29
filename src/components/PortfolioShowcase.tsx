@@ -39,7 +39,7 @@ export function PortfolioShowcase() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                01 / Selected Work
+                02 / Selected Work
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                 Systems built end-to-end with verified evaluation, defensive
@@ -190,7 +190,7 @@ export function PortfolioShowcase() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                02 / Open Source
+                03 / Open Source
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                 A high-trust signal for hiring teams: shipping real fixes,

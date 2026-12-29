@@ -1,4 +1,4 @@
-export type RoleLens = "all" | "ai-ml" | "backend-systems" | "open-source";
+export type RoleLens = "all" | "ai-llm" | "data-consulting" | "open-source";
 
 export interface ProjectMetric {
   label: string;
@@ -51,6 +51,32 @@ export interface OpenSourceContribution {
   details: string[];
 }
 
+export interface VerifiedSkill {
+  name: string;
+  url: string;
+  external?: boolean;
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  companyUrl: string;
+  companyDomain: string;
+  logo: string;
+  period: string;
+  badges: string[];
+  skills: VerifiedSkill[];
+  summary: string;
+  bullets: string[];
+}
+
+export interface SkillCategory {
+  id: string;
+  label: string;
+  skills: VerifiedSkill[];
+}
+
 export interface CapabilityGroup {
   index: string;
   title: string;
@@ -60,12 +86,12 @@ export interface CapabilityGroup {
 
 export const SITE = {
   name: "Ayush Tiwari",
-  roleHeadline: "AI/ML & Software Engineer",
+  roleHeadline: "AI & Data Consultant · LLM Engineer",
   heroLead:
-    "I engineer reliable ML monitoring systems, hardened inference APIs, and production-grade tooling — backed by upstream open-source contributions.",
+    "I build reliable LLM systems, hybrid RAG & evaluation pipelines, production ML monitoring, and decision-ready data solutions — backed by upstream open-source contributions.",
   heroSub:
-    "Data Science & AI undergraduate at IIT Guwahati. Focused on bridging applied machine learning with disciplined software engineering: tests, edge-case hardening, honest evaluation, and clean systems.",
-  availability: "Open to AI/ML & SWE internships and full-time roles",
+    "Data Science & AI undergraduate at IIT Guwahati across 3 AI internships — Agencel (MeetIQ), 10x.ai (79M+ records, DuckDB/SQL), and BreakoutAI (LangChain, LangGraph, agent harnesses & eval environments).",
+  availability: "Open to AI, LLM & Data Consulting roles",
   location: "India · Open to remote & relocation",
   email: "ayushtiwaridsai@gmail.com",
   github: "https://github.com/Ayushdevo",
@@ -73,7 +99,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/ayus-tiwari",
   linkedinHandle: "in/ayus-tiwari",
   kaggle: "https://www.kaggle.com/ayushtiwariiitg",
-  resumePath: "/resume.pdf",
+  resumePath: "/resume",
   // Update this once your new domain is connected (used for metadata, sitemap & OG tags)
   siteUrl: "https://ayushtiwari.tech",
   lastUpdated: "December 2026",
@@ -82,42 +108,122 @@ export const SITE = {
 export const RECRUITER_SNAPSHOT = [
   {
     label: "Target Roles",
-    value: "AI/ML Engineer · Applied Scientist · Software Engineer (Backend / Systems)",
+    value: "AI Engineer · LLM / GenAI Engineer · Data Scientist · AI & Data Consultant",
   },
   {
-    label: "Education",
-    value: "IIT Guwahati — Data Science & AI Undergraduate",
+    label: "Proven Experience",
+    value: "Agencel (MeetIQ) · 10x.ai · BreakoutAI (3 AI / ML Internships)",
   },
   {
-    label: "Open Source Signal",
-    value: "Contributor across openworker, optax, evidently, OCRmyPDF & developer tooling",
+    label: "Verified Impact",
+    value: "79M+ records · 50%+ faster prep · 7-class LLM evals · LangGraph agents",
   },
   {
-    label: "Engineering Bar",
-    value: "Tested APIs, input sanitization, CI workflows & reproducible evaluation",
+    label: "Open Source & School",
+    value: "IIT Guwahati (Undergrad, DSAI) · openworker, optax & evidently contributor",
   },
 ] as const;
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: "agencel-meetiq",
+    role: "AI Product Quality Intern",
+    company: "Agencel (MeetIQ)",
+    companyUrl: "https://acjen.ai",
+    companyDomain: "acjen.ai",
+    logo: "/startups/agencel-meetiq.svg",
+    period: "Sep 20, 2026 – Dec 19, 2026",
+    badges: ["LLM Evals", "7-Class Taxonomy", "Hallucination Audit"],
+    skills: [
+      { name: "LLM Eval Environments", url: "/#lab" },
+      { name: "7-Class Taxonomy", url: "/#lab" },
+      { name: "Evidently AI", url: "https://www.evidentlyai.com/", external: true },
+      { name: "Python", url: "https://www.python.org/", external: true },
+      { name: "Evidence Grounding", url: "/#lab" },
+      { name: "pytest", url: "https://docs.pytest.org/", external: true },
+    ],
+    summary:
+      "Audited AI-generated meeting summaries and insights against source transcripts and evidence to raise production reliability.",
+    bullets: [
+      "Evaluated AI-generated meeting summaries and insights directly against original meeting transcripts and source evidence.",
+      "Built structured evaluation workflows covering TP, FP, FN, DUP, MALFORMED, UNSCORABLE, and UNPROVEN classifications.",
+      "Assessed factual accuracy, evidence attribution, action-item ownership, and summary coverage across outputs.",
+      "Investigated hallucinations, incorrect speaker attribution, and unsupported AI-generated claims to improve product reliability.",
+    ],
+  },
+  {
+    id: "10x-ai",
+    role: "Machine Learning Engineering Intern",
+    company: "10x.ai",
+    companyUrl: "https://10x.ai",
+    companyDomain: "10x.ai",
+    logo: "/startups/10x-ai.svg",
+    period: "May 1, 2026 – Sep 19, 2026",
+    badges: ["79M+ Records", "50%+ Faster Prep", "Python · SQL · DuckDB"],
+    skills: [
+      { name: "Python", url: "https://www.python.org/", external: true },
+      { name: "SQL", url: "https://www.postgresql.org/docs/", external: true },
+      { name: "DuckDB", url: "https://duckdb.org/", external: true },
+      { name: "Pandas", url: "https://pandas.pydata.org/", external: true },
+      { name: "NumPy", url: "https://numpy.org/", external: true },
+      { name: "scikit-learn", url: "https://scikit-learn.org/", external: true },
+    ],
+    summary:
+      "Scaled large analytical data preparation and applied ML engineering pipelines across tens of millions of records.",
+    bullets: [
+      "Built and optimized data processing workflows using Python, SQL, and DuckDB.",
+      "Worked with datasets containing 79M+ records, focusing on efficient querying, transformation, and analytical processing.",
+      "Improved data preparation workflows, achieving a 50%+ reduction in preparation time.",
+      "Applied machine learning engineering and large-scale data processing techniques to practical problems.",
+    ],
+  },
+  {
+    id: "breakout-ai",
+    role: "AI Intern",
+    company: "BreakoutAI",
+    companyUrl: "https://www.breakoutai.de",
+    companyDomain: "breakoutai.de",
+    logo: "/startups/breakout-ai.svg",
+    period: "Dec 2024 – Apr 2025",
+    badges: ["LangChain", "LangGraph", "Agent Harnesses & Evals"],
+    skills: [
+      { name: "LangChain", url: "https://www.langchain.com/", external: true },
+      { name: "LangGraph", url: "https://docs.langchain.com/", external: true },
+      { name: "Agent Harnesses", url: "https://github.com/andrewyng/openworker", external: true },
+      { name: "Eval Environments", url: "/#lab" },
+      { name: "Python", url: "https://www.python.org/", external: true },
+      { name: "RAG Workflows", url: "/#lab" },
+    ],
+    summary:
+      "Built and evaluated LLM-powered agentic workflows using LangChain, LangGraph, structured harnesses, and repeatable evaluation environments.",
+    bullets: [
+      "Engineered multi-step LLM and agentic workflows using LangChain and LangGraph for reliable task orchestration.",
+      "Worked inside structured agent harnesses and evaluation environments to test prompt behavior, tool calls, and failure modes.",
+      "Iterated on grounding, retrieval quality, and output validation to make AI-driven pipelines more predictable in practice.",
+    ],
+  },
+];
 
 export const ROLE_LENSES: { id: RoleLens; label: string; blurb: string }[] = [
   {
     id: "all",
-    label: "All Work",
-    blurb: "Full view across ML systems, production APIs, embedded reliability, and upstream open source.",
+    label: "All AI & Data",
+    blurb: "Full view across LLM engineering, ML systems, data consulting, analytics, and upstream open source.",
   },
   {
-    id: "ai-ml",
-    label: "AI / ML & MLOps",
-    blurb: "Highlighted for ML Engineer & Applied AI recruiters: drift detection, SHAP attribution, CNN inference, and honest evals.",
+    id: "ai-llm",
+    label: "AI & LLM Engineering",
+    blurb: "Highlighted for AI, GenAI & LLM hiring managers: RAG, agents, evals, drift detection, SHAP, and inference APIs.",
   },
   {
-    id: "backend-systems",
-    label: "Backend & Systems",
-    blurb: "Highlighted for SWE recruiters: hardened HTTP contracts, input validation, parser/security fixes, and CI-tested C++ firmware.",
+    id: "data-consulting",
+    label: "Data & AI Consulting",
+    blurb: "Highlighted for Data Consultants, Data Scientists & Analytics leaders: root-cause diagnosis, risk framing, KPI dashboards, and honest ROI tradeoffs.",
   },
   {
     id: "open-source",
     label: "Open Source",
-    blurb: "Verified engineering work inside external codebases — bug fixes, boundary hardening, docs, and end-to-end tests.",
+    blurb: "Verified engineering work inside external AI, ML evaluation & developer-tooling codebases.",
   },
 ];
 
@@ -132,9 +238,9 @@ export const PROJECTS: Project[] = [
       "End-to-end monitoring layer around deployed tabular classifiers combining PSI + KS drift tests, Isolation Forest anomaly detection, uncertainty scoring, SHAP attribution, and rule-based retraining alerts.",
     year: "2026",
     status: "Open Source · Prototype",
-    category: ["ai-ml", "backend-systems"],
-    roleLabel: "ML Systems · Full Build",
-    stack: ["Python", "XGBoost", "scikit-learn", "SHAP", "SciPy", "Streamlit", "pytest"],
+    category: ["ai-llm", "data-consulting"],
+    roleLabel: "ML Reliability · Decision Support",
+    stack: ["Python", "XGBoost", "scikit-learn", "SHAP", "SciPy", "FastAPI", "Pydantic", "Uvicorn", "Streamlit", "joblib", "pytest"],
     githubUrl: "https://github.com/Ayushdevo/SentinelML",
     highlights: [
       { label: "Baseline ROC-AUC", value: "99.10%", note: "Held-out XGBoost" },
@@ -191,9 +297,9 @@ export const PROJECTS: Project[] = [
       "CNN-based ECG waveform classification (Normal / Abnormal) paired with SciPy R-peak heart-rate estimation, strict CSV validation, concurrent plot isolation, and an automated pytest verification suite.",
     year: "2026",
     status: "Deployable · Render Ready",
-    category: ["ai-ml", "backend-systems"],
-    roleLabel: "Deep Learning · API Engineering",
-    stack: ["Python", "TensorFlow / Keras", "Flask", "SciPy", "NumPy", "Matplotlib", "pytest"],
+    category: ["ai-llm", "data-consulting"],
+    roleLabel: "Deep Learning · AI Delivery",
+    stack: ["Python", "TensorFlow / Keras", "Flask", "SciPy", "NumPy", "Pillow", "h5py", "Matplotlib", "Gunicorn", "Render", "pytest"],
     githubUrl: "https://github.com/Ayushdevo/cardiosense-ai",
     highlights: [
       { label: "Dataset", value: "MIT-BIH", note: "Arrhythmia ECG" },
@@ -249,8 +355,8 @@ export const PROJECTS: Project[] = [
       "ESP8266 NodeMCU firmware combining directional dual-IR beam sequencing, advisory PIR motion, DHT11 thermal hysteresis, and LDR lighting control — verified with deterministic host-side C++ tests in GitHub Actions.",
     year: "2026",
     status: "Verified in Host CI",
-    category: ["backend-systems"],
-    roleLabel: "Embedded C++ · Reliability",
+    category: ["data-consulting"],
+    roleLabel: "IoT Analytics · Control Logic",
     stack: ["C++11", "ESP8266", "Arduino", "State Machines", "Unit Testing", "GitHub Actions"],
     githubUrl: "https://github.com/Ayushdevo/minor",
     highlights: [
@@ -307,8 +413,8 @@ export const PROJECTS: Project[] = [
       "Lightweight Python pipeline that pulls AI repository metadata from the GitHub API, persists raw CSV snapshots, analyzes ecosystem trends with Pandas/NumPy, and surfaces insights through Plotly.",
     year: "2026",
     status: "Prototype · Local Pipeline",
-    category: ["ai-ml", "open-source"],
-    roleLabel: "Data Pipeline · Analytics",
+    category: ["data-consulting", "open-source"],
+    roleLabel: "AI Ecosystem Analytics",
     stack: ["Python", "Pandas", "NumPy", "Plotly", "Requests", "GitHub API"],
     githubUrl: "https://github.com/Ayushdevo/OpenSource-Intelligence-Platform",
     highlights: [
@@ -355,7 +461,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "andrewyng/openworker",
     org: "Andrew Ng · openworker",
     area: "Agent Harness",
-    category: ["ai-ml", "open-source", "backend-systems"],
+    category: ["ai-llm", "open-source", "data-consulting"],
     summary:
       "Aligned OpenShell install prompt to pinned 0.1.2, added end-to-end composer PDF materialization coverage, and authored cross-platform contributor setup & validation docs.",
     commitRef: "906e6a56 · 81aecf9d",
@@ -370,7 +476,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "google-deepmind/optax",
     org: "Google DeepMind",
     area: "ML Optimization",
-    category: ["ai-ml", "open-source"],
+    category: ["ai-llm", "open-source"],
     summary:
       "Contributed code changes and pull requests to DeepMind's JAX gradient processing & optimization library.",
     repoUrl: "https://github.com/google-deepmind/optax",
@@ -383,7 +489,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "evidentlyai/evidently",
     org: "Evidently AI",
     area: "ML Monitoring",
-    category: ["ai-ml", "open-source"],
+    category: ["ai-llm", "data-consulting", "open-source"],
     summary:
       "Contributed fixes around statistical testing and missing-value edge cases in open-source ML monitoring and data drift tooling.",
     repoUrl: "https://github.com/evidentlyai/evidently",
@@ -396,7 +502,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "tirth8205/code-review-graph",
     org: "code-review-graph",
     area: "Static Analysis",
-    category: ["backend-systems", "open-source"],
+    category: ["ai-llm", "open-source"],
     summary:
       "Fixed parser symbol resolution so shadowed Python and JS/TS bare function calls remain accurately unresolved instead of falsely linking.",
     commitRef: "8155950",
@@ -409,7 +515,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "Graphify-Labs/graphify",
     org: "Graphify Labs",
     area: "Security",
-    category: ["backend-systems", "open-source"],
+    category: ["data-consulting", "open-source"],
     summary:
       "Hardened terse source_line file reads to stay strictly confined within the graph root directory (path traversal protection).",
     commitRef: "48b5c88",
@@ -422,7 +528,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "ocrmypdf/OCRmyPDF",
     org: "OCRmyPDF",
     area: "PDF / Imaging",
-    category: ["backend-systems", "open-source"],
+    category: ["data-consulting", "open-source"],
     summary:
       "Ensured image dimensions stay strictly positive when downsampling extremely thin/small images for max_pixels limits.",
     commitRef: "0d541a8",
@@ -435,7 +541,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "Thysrael/Horizon",
     org: "Horizon",
     area: "API Reliability",
-    category: ["backend-systems", "open-source"],
+    category: ["data-consulting", "open-source"],
     summary:
       "Handled nullable/missing author fields in GitHub repository release payloads without crashing release ingestion.",
     commitRef: "abd2867",
@@ -448,7 +554,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "Ayushdevo/openclaw",
     org: "openclaw (fork)",
     area: "Test Engineering",
-    category: ["backend-systems", "open-source", "ai-ml"],
+    category: ["ai-llm", "open-source"],
     summary:
       "Added regression test coverage verifying saved retirement completion state through the update ledger.",
     commitRef: "d6e237685",
@@ -459,62 +565,149 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
   },
 ];
 
+export const TECHNICAL_SKILLS: SkillCategory[] = [
+  {
+    id: "languages",
+    label: "Languages & Querying",
+    skills: [
+      { name: "Python", url: "https://www.python.org/", external: true },
+      { name: "SQL", url: "https://www.postgresql.org/docs/", external: true },
+      { name: "TypeScript", url: "https://www.typescriptlang.org/", external: true },
+      { name: "C++11", url: "https://isocpp.org/", external: true },
+      { name: "DuckDB", url: "https://duckdb.org/", external: true },
+    ],
+  },
+  {
+    id: "llm-ai",
+    label: "LLMs, Agents, Harnesses & Evals",
+    skills: [
+      { name: "LangChain", url: "https://www.langchain.com/", external: true },
+      { name: "LangGraph", url: "https://docs.langchain.com/", external: true },
+      { name: "Agent Harnesses", url: "https://github.com/andrewyng/openworker", external: true },
+      { name: "Eval Environments", url: "/#lab" },
+      { name: "7-Class Eval Taxonomy", url: "/#lab" },
+      { name: "Hallucination & Attribution Audits", url: "/#lab" },
+      { name: "Hybrid RAG (BM25 + RRF)", url: "/#lab" },
+      { name: "Citation Grounding", url: "/#lab" },
+      { name: "Abstention Guardrails", url: "/#lab" },
+      { name: "Prompt-Cache Stability", url: "https://github.com/Ayushdevo", external: true },
+      { name: "Document Ingestion (OCRmyPDF)", url: "https://ocrmypdf.readthedocs.io/", external: true },
+    ],
+  },
+  {
+    id: "ml-dl",
+    label: "ML, Deep Learning & Stats",
+    skills: [
+      { name: "XGBoost", url: "https://xgboost.readthedocs.io/", external: true },
+      { name: "scikit-learn", url: "https://scikit-learn.org/", external: true },
+      { name: "TensorFlow", url: "https://www.tensorflow.org/", external: true },
+      { name: "Keras", url: "https://keras.io/", external: true },
+      { name: "JAX / Optax", url: "https://optax.readthedocs.io/", external: true },
+      { name: "Isolation Forest", url: "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html", external: true },
+      { name: "PSI & KS Drift (Evidently)", url: "https://www.evidentlyai.com/", external: true },
+      { name: "SHAP Attribution", url: "https://shap.readthedocs.io/", external: true },
+      { name: "SciPy Signal Processing", url: "https://scipy.org/", external: true },
+      { name: "Computer Vision", url: "https://github.com/Ayushdevo", external: true },
+    ],
+  },
+  {
+    id: "data-analytics",
+    label: "Data Scale & Analytics",
+    skills: [
+      { name: "79M+ Record Pipelines", url: "/#experience" },
+      { name: "Pandas", url: "https://pandas.pydata.org/", external: true },
+      { name: "NumPy", url: "https://numpy.org/", external: true },
+      { name: "Plotly", url: "https://plotly.com/python/", external: true },
+      { name: "Streamlit", url: "https://streamlit.io/", external: true },
+      { name: "Matplotlib", url: "https://matplotlib.org/", external: true },
+      { name: "Pillow", url: "https://python-pillow.org/", external: true },
+      { name: "h5py", url: "https://www.h5py.org/", external: true },
+      { name: "joblib", url: "https://joblib.readthedocs.io/", external: true },
+      { name: "Data Sanitization", url: "/work/sentinelml" },
+    ],
+  },
+  {
+    id: "apis-infra",
+    label: "AI Serving, Infra & QA",
+    skills: [
+      { name: "FastAPI", url: "https://fastapi.tiangolo.com/", external: true },
+      { name: "Pydantic", url: "https://docs.pydantic.dev/", external: true },
+      { name: "Uvicorn", url: "https://www.uvicorn.org/", external: true },
+      { name: "Flask", url: "https://flask.palletsprojects.com/", external: true },
+      { name: "Gunicorn", url: "https://gunicorn.org/", external: true },
+      { name: "HTTPX", url: "https://www.python-httpx.org/", external: true },
+      { name: "Docker", url: "https://www.docker.com/", external: true },
+      { name: "Render", url: "https://render.com/", external: true },
+      { name: "pytest", url: "https://docs.pytest.org/", external: true },
+      { name: "Vitest", url: "https://vitest.dev/", external: true },
+      { name: "GitHub Actions CI", url: "https://github.com/features/actions", external: true },
+      { name: "Next.js", url: "https://nextjs.org/", external: true },
+    ],
+  },
+  {
+    id: "consulting",
+    label: "AI & Data Consulting",
+    skills: [
+      { name: "Problem Framing", url: "/brief" },
+      { name: "Risk & Limitation Audits", url: "/work/sentinelml" },
+      { name: "Summary & Coverage Diagnostics", url: "/#experience" },
+      { name: "Executive Dashboards", url: "https://plotly.com/", external: true },
+      { name: "Data Governance & Validation", url: "/work/cardiosense-ai" },
+      { name: "Technical Documentation", url: "https://github.com/Ayushdevo", external: true },
+    ],
+  },
+];
+
 export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     index: "01",
-    title: "AI / ML & Evaluation",
-    subtitle: "Modeling, drift, explainability & applied LLMs",
+    title: "LLM, Agents & Evals",
+    subtitle: "Harnesses, reliability & grounding",
     items: [
-      "XGBoost, scikit-learn & TensorFlow / Keras",
-      "LLM Applications, RAG & Agent Workflows",
-      "Drift Detection (PSI, KS) & Isolation Forest",
-      "SHAP Attribution & Uncertainty Estimation",
-      "SciPy Signal Processing & MIT-BIH ECG DSP",
-      "Reproducible Evaluation & Honest Baselines",
+      "LangChain, LangGraph & Agent Harnesses",
+      "Eval Environments & 7-Class Taxonomy",
+      "Hallucination, Attribution & Evidence Audits",
+      "Hybrid RAG (BM25 + Semantic + RRF Fusion)",
+      "Citation Grounding & Abstention Guardrails",
+      "Upstream OSS: andrewyng/openworker",
     ],
   },
   {
     index: "02",
-    title: "Backend & Systems",
-    subtitle: "Reliable APIs, parsers & embedded control",
+    title: "Data Scale & ML Systems",
+    subtitle: "79M+ rows, modeling & drift monitoring",
     items: [
-      "Python, C++11, TypeScript & SQL",
-      "Flask / REST API Contracts & Input Validation",
-      "Security Boundary & Path-Confinement Hardening",
-      "Gunicorn, Render & Containerized Serving",
-      "State Machines & Hysteresis Control Logic",
-      "Static Analysis & External API Resilience",
+      "Python, SQL & DuckDB (79M+ record workflows)",
+      "XGBoost, scikit-learn & TensorFlow / Keras",
+      "Data Drift Detection (PSI & Two-Sample KS)",
+      "Isolation Forest & Uncertainty Scoring",
+      "SHAP Attribution & Root-Cause Analysis",
+      "Upstream OSS: optax & evidently",
     ],
   },
   {
     index: "03",
-    title: "Quality, MLOps & Tooling",
-    subtitle: "Engineering rigor that ships cleanly",
+    title: "AI & Data Consulting",
+    subtitle: "Turning AI signals into business decisions",
     items: [
-      "pytest, Vitest & Host-Side C++ Unit Tests",
-      "GitHub Actions CI & Compiler Warning Gates",
-      "Pandas, NumPy, Plotly & Streamlit Dashboards",
-      "Git, Upstream OSS Review & Documentation",
-      "Next.js, React & Tailwind CSS",
-      "Data Sanitization & Failure-Mode Analysis",
+      "Problem Framing, Risk & Limitation Audits",
+      "Action-Item & Summary Coverage Diagnostics",
+      "Executive Dashboards (Plotly & Streamlit)",
+      "Data Quality, Validation & Governance Checks",
+      "Cross-Functional Technical Documentation",
+      "REST APIs, SciPy DSP, TypeScript & QA",
     ],
   },
 ];
 
 export const EXPERIENCE_NOTE = {
-  heading: "Education & Availability",
+  heading: "Education",
   entries: [
     {
       period: "Present",
-      title: "B.Sc. / Undergraduate — Data Science & AI",
+      title: "Undergraduate — Data Science & AI",
       org: "Indian Institute of Technology (IIT) Guwahati",
-      note: "Focused on machine learning systems, LLM engineering, signal processing, and software reliability. (Confirm exact degree wording & graduation year in src/data/portfolio.ts.)",
-    },
-    {
-      period: "Add Experience",
-      title: "Internships, Research, or TA Roles",
-      org: "Optional timeline slot",
-      note: "Drop in your internship, hackathon, or research experience here to complete the recruiter timeline.",
+      note: "Focused on LLM systems, structured AI evaluation, large-scale data workflows, ML reliability, and AI & data consulting.",
     },
   ],
 } as const;

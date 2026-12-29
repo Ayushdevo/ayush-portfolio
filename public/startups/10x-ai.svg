@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="10x.ai monogram">
+  <rect width="96" height="96" rx="18" fill="#fafaf8"/>
+  <rect x="0.75" y="0.75" width="94.5" height="94.5" rx="17.25" stroke="#cfcec6"/>
+  <!-- Columnar 10x acceleration mark -->
+  <rect x="18" y="54" width="8" height="16" rx="2" fill="#cfcec6"/>
+  <rect x="30" y="44" width="8" height="26" rx="2" fill="#a8a79e"/>
+  <rect x="42" y="34" width="8" height="36" rx="2" fill="#1b43c6" fill-opacity="0.72"/>
+  <rect x="54" y="20" width="8" height="50" rx="2" fill="#1b43c6"/>
+  <path d="M68 62 L80 22" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="80" cy="22" r="3.5" fill="#15803d"/>
+  <text x="48" y="84" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#141413">10X.AI</text>
+</svg>

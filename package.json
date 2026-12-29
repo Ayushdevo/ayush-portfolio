@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "audit:portfolio": "node scripts/audit-portfolio.mjs",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run audit:portfolio"
   },
   "dependencies": {
     "next": "16.5.3",

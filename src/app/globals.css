@@ -64,6 +64,45 @@ body {
   border-radius: 4px;
 }
 
+/* Tactile Swiss drafting dot grid for hero */
+.paper-grid {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-delay-1 {
+  animation-delay: 80ms;
+}
+
+.rise-delay-2 {
+  animation-delay: 160ms;
+}
+
+.rise-delay-3 {
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+}
+
 @media print {
   header,
   .no-print {
