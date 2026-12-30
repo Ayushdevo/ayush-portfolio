@@ -233,3 +233,63 @@ export function computeEvalMetrics(
     verdict,
   };
 }
+
+export interface AnnotatorAgreement {
+  compared: number;
+  agreed: number;
+  agreementPct: number | null;
+  mismatches: {
+    claimId: string;
+    reviewerLabel: EvalLabel;
+    expertLabel: EvalLabel;
+  }[];
+}
+
+export function computeAnnotatorAgreement(
+  labels: Record<string, EvalLabel>
+): AnnotatorAgreement {
+  let compared = 0;
+  let agreed = 0;
+  const mismatches: AnnotatorAgreement["mismatches"] = [];
+
+  for (const claim of SYNTHETIC_CLAIMS) {
+    const reviewerLabel = labels[claim.id];
+    if (!reviewerLabel) continue;
+    compared++;
+    if (reviewerLabel === claim.expertLabel) {
+      agreed++;
+    } else {
+      mismatches.push({
+        claimId: claim.id,
+        reviewerLabel,
+        expertLabel: claim.expertLabel,
+      });
+    }
+  }
+
+  return {
+    compared,
+    agreed,
+    agreementPct: compared > 0 ? Math.round((agreed / compared) * 100) : null,
+    mismatches,
+  };
+}
+
+function escapeCsvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+export function formatEvalAuditCsv(labels: Record<string, EvalLabel>): string {
+  const header = ["id", "section", "claim", "reviewer_label", "expert_label", "agreement", "rationale"]
+    .map(escapeCsvCell)
+    .join(",");
+  const rows = SYNTHETIC_CLAIMS.map((c) => {
+    const rev = labels[c.id] ?? "";
+    const agreement = rev ? (rev === c.expertLabel ? "MATCH" : "DIFF") : "UNAUDITED";
+    return [c.id, c.section, c.claim, rev, c.expertLabel, agreement, c.rationale]
+      .map(escapeCsvCell)
+      .join(",");
+  });
+  return [header, ...rows].join("\n");
+}
