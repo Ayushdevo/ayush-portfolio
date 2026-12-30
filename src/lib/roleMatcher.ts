@@ -306,7 +306,10 @@ export interface RoleMatchResult {
   tailoredPitch: string;
 }
 
-export function matchRoleOrQuestion(input: string): RoleMatchResult {
+export const MAX_MATCH_QUERY_LENGTH = 2000;
+
+export function matchRoleOrQuestion(rawInput: string): RoleMatchResult {
+  const input = rawInput.slice(0, MAX_MATCH_QUERY_LENGTH);
   const tokens = Array.from(new Set(tokenize(input)));
   if (tokens.length === 0) {
     return {
@@ -348,7 +351,7 @@ export function matchRoleOrQuestion(input: string): RoleMatchResult {
     return { doc, score, matchedTerms: Array.from(new Set(matchedTerms)) };
   })
     .filter((m) => m.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || a.doc.id.localeCompare(b.doc.id))
     .slice(0, 5);
 
   // Concept cluster breakdown
