@@ -188,6 +188,75 @@ function escapeTex(str: string): string {
     .replace(/·/g, " $|$ ");
 }
 
+export function getResumeFilename(trackId: ResumeTrack, ext: "md" | "tex" | "json" | "txt"): string {
+  const safeTrack = RESUME_TRACKS.some((t) => t.id === trackId) ? trackId : "ai-llm";
+  return `Ayush_Tiwari_${safeTrack}_Resume.${ext}`;
+}
+
+export function formatResumeJson(data: BuiltResume): string {
+  const jsonResume = {
+    $schema: "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+    meta: {
+      track: data.track.id,
+      trackLabel: data.track.label,
+      lastUpdated: SITE.lastUpdated,
+      source: `${SITE.siteUrl}/resume`,
+    },
+    basics: {
+      name: SITE.name,
+      label: data.track.headline,
+      email: SITE.email,
+      url: SITE.siteUrl,
+      summary: data.track.summary,
+      location: {
+        countryCode: "IN",
+        region: SITE.location,
+      },
+      profiles: [
+        { network: "GitHub", username: SITE.githubHandle, url: SITE.github },
+        { network: "LinkedIn", username: SITE.linkedinHandle, url: SITE.linkedin },
+        { network: "Kaggle", username: "ayushtiwariiitg", url: SITE.kaggle },
+      ],
+    },
+    work: data.experience.map((e) => ({
+      name: e.company,
+      position: e.role,
+      url: e.companyUrl,
+      summary: e.summary,
+      period: e.period,
+      highlights: e.bullets,
+    })),
+    education: [
+      {
+        institution: "Indian Institute of Technology (IIT) Guwahati",
+        area: "Data Science & AI",
+        studyType: "Undergraduate",
+      },
+    ],
+    projects: data.projects.map((p) => ({
+      name: p.title,
+      description: p.tagline,
+      url: `${SITE.siteUrl}/work/${p.slug}`,
+      repository: p.githubUrl,
+      keywords: p.stack,
+      highlights: p.highlights.map((h) => `${h.label}: ${h.value}`),
+    })),
+    openSource: data.oss.map((o) => ({
+      repository: o.repo,
+      organization: o.org,
+      area: o.area,
+      url: o.repoUrl,
+      summary: o.summary,
+      commitRef: o.commitRef ?? null,
+    })),
+    skills: data.track.skillLines.map((s) => ({
+      name: s.label,
+      keywords: s.value.split(",").map((k) => k.trim()).filter(Boolean),
+    })),
+  };
+  return JSON.stringify(jsonResume, null, 2);
+}
+
 export function formatResumeLatex(data: BuiltResume): string {
   const expTex = data.experience
     .map(
