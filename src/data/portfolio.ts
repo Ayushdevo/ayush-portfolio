@@ -505,10 +505,11 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     category: ["ai-llm", "open-source"],
     summary:
       "Fixed parser symbol resolution so shadowed Python and JS/TS bare function calls remain accurately unresolved instead of falsely linking.",
-    commitRef: "8155950",
-    repoUrl: "https://github.com/tirth8205/code-review-graph",
+    commitRef: "PR #1357 (merged)",
+    repoUrl: "https://github.com/tirth8205/code-review-graph/pull/1357",
     details: [
       "Prevents false-positive call-graph edges when local bindings shadow module-level names",
+      "Merged upstream into tirth8205/code-review-graph (commit 8155950)",
     ],
   },
   {
@@ -531,10 +532,11 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     category: ["data-consulting", "open-source"],
     summary:
       "Ensured image dimensions stay strictly positive when downsampling extremely thin/small images for max_pixels limits.",
-    commitRef: "0d541a8",
-    repoUrl: "https://github.com/ocrmypdf/OCRmyPDF",
+    commitRef: "PR #1867 (merged)",
+    repoUrl: "https://github.com/ocrmypdf/OCRmyPDF/pull/1867",
     details: [
       "Fixes degenerate zero-dimension edge case during automated OCR preprocessing",
+      "Merged upstream into ocrmypdf/OCRmyPDF (commit 0d541a8)",
     ],
   },
   {
