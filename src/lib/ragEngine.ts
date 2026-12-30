@@ -421,12 +421,21 @@ export interface RagResult {
   abstentionReason?: string;
 }
 
+export const MAX_RAG_QUERY_LENGTH = 500;
+
 export function runRagQuery(
-  query: string,
+  rawQuery: string,
   mode: RetrievalMode,
-  topK = 3,
-  rrfK = 60
+  rawTopK = 3,
+  rawRrfK = 60
 ): RagResult {
+  const query = rawQuery.slice(0, MAX_RAG_QUERY_LENGTH).trim();
+  const topK = Number.isFinite(rawTopK)
+    ? Math.max(1, Math.min(10, Math.round(rawTopK)))
+    : 3;
+  const rrfK = Number.isFinite(rawRrfK)
+    ? Math.max(1, Math.min(200, Math.round(rawRrfK)))
+    : 60;
   const qTokens = Array.from(new Set(tokenize(query)));
   const qConcepts = extractConceptVector(qTokens);
 
