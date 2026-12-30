@@ -45,3 +45,8 @@ registerHooks({
 });
 
 await import("./test-engines.ts");
+await import("./test-ecg.ts");
+await import("./test-drift.ts");
+await import("./test-rag.ts");
+await import("./test-eval-resume.ts");
+await import("./test-services.ts");
