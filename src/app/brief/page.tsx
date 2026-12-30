@@ -29,10 +29,16 @@ export default function ExecutiveBriefPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to full interactive portfolio</span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="hidden font-mono text-[11px] text-ink-muted sm:inline">
               Optimized for 1-page PDF forward
             </span>
+            <a
+              href="/contact.vcf"
+              className="rounded-md border border-border-strong bg-surface px-3 py-2 font-mono text-[11px] text-ink transition-colors hover:border-ink"
+            >
+              Save vCard (.vcf)
+            </a>
             <PrintButton />
           </div>
         </div>
