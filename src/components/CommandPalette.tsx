@@ -97,6 +97,42 @@ export function CommandPalette() {
         },
       },
       {
+        id: "llms-full-txt",
+        label: "Open /llms-full.txt (Full Dossier)",
+        hint: "Complete case studies & rigor",
+        group: "Developer / AI",
+        action: () => {
+          window.open("/llms-full.txt", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "api-health",
+        label: "Open /api/health (Corpus Stats)",
+        hint: "Live portfolio & RAG metrics",
+        group: "Developer / AI",
+        action: () => {
+          window.open("/api/health", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "rss-feed",
+        label: "Open /feed.xml (RSS 2.0 Feed)",
+        hint: "Projects & upstream OSS",
+        group: "Developer / AI",
+        action: () => {
+          window.open("/feed.xml", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
+        id: "vcard",
+        label: "Download Contact vCard (.vcf)",
+        hint: "RFC 6350 recruiter import",
+        group: "Quick Actions",
+        action: () => {
+          window.open("/contact.vcf", "_blank", "noopener,noreferrer");
+        },
+      },
+      {
         id: "copy-email",
         label: "Copy email address",
         hint: SITE.email,
