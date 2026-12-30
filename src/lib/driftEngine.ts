@@ -6,6 +6,7 @@ export interface DriftParams {
   varianceScale: number; // spread multiplier (0.6 to 2.2)
   outlierRate: number; // fraction of tail anomalies (0 to 0.25)
   sampleCount?: number;
+  seed?: number;
 }
 
 export interface DriftHistogramBin {
@@ -124,8 +125,9 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
   const varianceScale = clampNumber(params.varianceScale, 0.25, 3.5, 1);
   const outlierRate = clampNumber(params.outlierRate, 0, 0.5, 0);
   const n = Math.round(clampNumber(params.sampleCount ?? 600, 50, 5000, 600));
-  const refRand = mulberry32(42);
-  const prodRand = mulberry32(1337);
+  const seed = Number.isFinite(params.seed) ? Math.floor(params.seed as number) : 42;
+  const refRand = mulberry32(seed);
+  const prodRand = mulberry32(seed + 1295);
 
   // Reference feature: normalized service usage (centered at 50, std 12)
   const baseMean = 50;
@@ -284,4 +286,29 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
     refStd: refStats.std,
     prodStd: prodStats.std,
   };
+}
+
+export interface DriftSweepPoint {
+  meanShift: number;
+  psi: number;
+  ksStat: number;
+  healthScore: number;
+  recommendation: DriftAnalysis["recommendation"];
+}
+
+/** Runs a deterministic sensitivity sweep across meanShift values. */
+export function runDriftSensitivitySweep(
+  baseParams: DriftParams,
+  shifts: number[] = [0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+): DriftSweepPoint[] {
+  return shifts.map((meanShift) => {
+    const res = analyzeDrift({ ...baseParams, meanShift });
+    return {
+      meanShift,
+      psi: Number(res.psi.toFixed(4)),
+      ksStat: Number(res.ksStat.toFixed(4)),
+      healthScore: Number(res.healthScore.toFixed(2)),
+      recommendation: res.recommendation,
+    };
+  });
 }
