@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { SITE } from "@/data/portfolio";
 import {
   buildResume,
+  formatResumeJson,
   formatResumeLatex,
   formatResumeMarkdown,
   formatResumePlainText,
+  getResumeFilename,
   RESUME_TRACKS,
   type ResumeTrack,
 } from "@/lib/resumeGenerator";
@@ -30,11 +32,9 @@ export function ResumeBuilder() {
 
   const built = useMemo(() => buildResume(trackId), [trackId]);
 
-  const slugName = `Ayush_Tiwari_${trackId}_Resume`;
-
   function handleDownloadMd() {
     downloadTextFile(
-      `${slugName}.md`,
+      getResumeFilename(trackId, "md"),
       formatResumeMarkdown(built),
       "text/markdown;charset=utf-8"
     );
@@ -42,9 +42,17 @@ export function ResumeBuilder() {
 
   function handleDownloadTex() {
     downloadTextFile(
-      `${slugName}.tex`,
+      getResumeFilename(trackId, "tex"),
       formatResumeLatex(built),
       "application/x-tex;charset=utf-8"
+    );
+  }
+
+  function handleDownloadJson() {
+    downloadTextFile(
+      getResumeFilename(trackId, "json"),
+      formatResumeJson(built),
+      "application/json;charset=utf-8"
     );
   }
 
@@ -96,6 +104,13 @@ export function ResumeBuilder() {
               className="cursor-pointer rounded-md border border-border-strong bg-bg px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
             >
               .md
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadJson}
+              className="cursor-pointer rounded-md border border-border-strong bg-bg px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
+            >
+              .json
             </button>
             <button
               type="button"
