@@ -53,8 +53,14 @@ function sampleStandardNormal(rand: () => number): number {
   return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
 }
 
+function clampNumber(value: number, min: number, max: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.max(min, Math.min(max, value));
+}
+
 function meanAndStd(values: number[]): { mean: number; std: number } {
   const n = values.length;
+  if (n === 0) return { mean: 0, std: 0 };
   const mean = values.reduce((acc, v) => acc + v, 0) / n;
   const variance =
     values.reduce((acc, v) => acc + (v - mean) * (v - mean), 0) / n;
@@ -114,7 +120,10 @@ export const DRIFT_PRESETS: {
 ];
 
 export function analyzeDrift(params: DriftParams): DriftAnalysis {
-  const n = params.sampleCount ?? 600;
+  const meanShift = clampNumber(params.meanShift, -2.5, 3.0, 0);
+  const varianceScale = clampNumber(params.varianceScale, 0.25, 3.5, 1);
+  const outlierRate = clampNumber(params.outlierRate, 0, 0.5, 0);
+  const n = Math.round(clampNumber(params.sampleCount ?? 600, 50, 5000, 600));
   const refRand = mulberry32(42);
   const prodRand = mulberry32(1337);
 
@@ -129,7 +138,7 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
 
   const prodValues: number[] = [];
   for (let i = 0; i < n; i++) {
-    const isOutlier = prodRand() < params.outlierRate;
+    const isOutlier = prodRand() < outlierRate;
     if (isOutlier) {
       // Inject tail anomaly outside normal training range
       const dir = prodRand() < 0.78 ? 1 : -1;
@@ -139,8 +148,8 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
       const z = sampleStandardNormal(prodRand);
       prodValues.push(
         baseMean +
-          params.meanShift * baseStd +
-          z * (baseStd * params.varianceScale)
+          meanShift * baseStd +
+          z * (baseStd * varianceScale)
       );
     }
   }
@@ -200,8 +209,9 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
   const ksSignificant = ksStat > ksCritical05;
 
   // Tail anomaly proxy (|z| > 2.3 relative to reference mean/std)
+  const safeRefStd = refStats.std > 1e-9 ? refStats.std : 1;
   const anomalyCount = prodValues.filter(
-    (v) => Math.abs((v - refStats.mean) / refStats.std) > 2.3
+    (v) => Math.abs((v - refStats.mean) / safeRefStd) > 2.3
   ).length;
   const anomalyRatePct = (anomalyCount / n) * 100;
 
@@ -211,8 +221,8 @@ export function analyzeDrift(params: DriftParams): DriftAnalysis {
     Math.max(
       2.4,
       2.8 +
-        Math.abs(params.meanShift) * 6.5 +
-        Math.max(0, params.varianceScale - 1) * 9.5 +
+        Math.abs(meanShift) * 6.5 +
+        Math.max(0, varianceScale - 1) * 9.5 +
         anomalyRatePct * 0.22
     )
   );
