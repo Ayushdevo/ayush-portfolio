@@ -88,14 +88,22 @@ function seededNoise(i: number): number {
   return (x - Math.floor(x)) * 2 - 1;
 }
 
+function clampFinite(value: number, min: number, max: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.max(min, Math.min(max, value));
+}
+
 export function analyzeSyntheticEcg(
   scenario: EcgScenario,
   targetBpm: number,
   noiseLevel: number
 ): EcgAnalysis {
   const sampleRateHz = 360;
-  const count = scenario.sampleCount;
-  const periodSec = 60 / Math.max(40, Math.min(180, targetBpm));
+  const safeCount = Math.max(0, Math.min(3600, Math.floor(scenario.sampleCount)));
+  const count = Number.isFinite(scenario.sampleCount) ? safeCount : 0;
+  const safeBpm = clampFinite(targetBpm, 40, 180, scenario.defaultBpm);
+  const safeNoise = clampFinite(noiseLevel, 0, 0.5, scenario.defaultNoise);
+  const periodSec = 60 / safeBpm;
 
   const samples: number[] = [];
   for (let i = 0; i < count; i++) {
@@ -113,17 +121,17 @@ export function analyzeSyntheticEcg(
     const sDip = gaussian(phase, 0.33, 0.012, -0.32);
     const tWave = gaussian(phase, 0.52, 0.042, 0.28);
     const wander =
-      noiseLevel > 0.08 ? Math.sin(t * 2.1) * noiseLevel * 0.65 : 0;
-    const artifact = seededNoise(i) * noiseLevel;
+      safeNoise > 0.08 ? Math.sin(t * 2.1) * safeNoise * 0.65 : 0;
+    const artifact = seededNoise(i) * safeNoise;
 
     samples.push(pWave + qDip + rPeak + sDip + tWave + wander + artifact);
   }
 
   // CardioSense AI validation contract checks
   const hasMinSamples = samples.length >= 400;
-  const allFinite = samples.every((v) => Number.isFinite(v));
-  const minVal = Math.min(...samples);
-  const maxVal = Math.max(...samples);
+  const allFinite = samples.length > 0 && samples.every((v) => Number.isFinite(v));
+  const minVal = samples.length > 0 ? Math.min(...samples) : 0;
+  const maxVal = samples.length > 0 ? Math.max(...samples) : 0;
   const signalRange = maxVal - minVal;
   const hasVariance = signalRange > 1e-4;
 
@@ -206,7 +214,7 @@ export function analyzeSyntheticEcg(
       ? "Indeterminate — Insufficient R-Peaks"
       : estimatedBpm > 100
       ? "Elevated Rate (Synthetic Demo)"
-      : noiseLevel >= 0.14
+      : safeNoise >= 0.14
       ? "Noisy Signal — Peak Guard Active"
       : "Nominal Sinus Rhythm (Synthetic Demo)";
 
