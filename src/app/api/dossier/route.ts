@@ -6,6 +6,7 @@ export async function GET(request: Request) {
     section: searchParams.get("section"),
     category: searchParams.get("category"),
     q: searchParams.get("q"),
+    educationDegree: "B.Tech in Data Science and AI (DSAI)",
   });
 
   return Response.json(payload, {

@@ -38,7 +38,7 @@ export function parseDossierSection(raw: string | null): DossierSection {
   return VALID_SECTIONS.has(normalized) ? normalized : "all";
 }
 
-export function buildFullDossierPayload() {
+export function buildFullDossierPayload(educationDegree = "Undergraduate — Data Science & AI") {
   return {
     schema: "https://ayush-portfolio.dossier/v1",
     updated: SITE.lastUpdated,
@@ -50,7 +50,7 @@ export function buildFullDossierPayload() {
       location: SITE.location,
       education: {
         institution: "Indian Institute of Technology Guwahati (IITG)",
-        degree: "B.Tech in Data Science and AI (DSAI)",
+        degree: educationDegree,
       },
       links: {
         site: SITE.siteUrl,
@@ -91,12 +91,13 @@ export function queryDossier(options?: {
   section?: string | null;
   category?: string | null;
   q?: string | null;
+  educationDegree?: string;
 }) {
   const section = parseDossierSection(options?.section ?? null);
   const category = options?.category?.trim().toLowerCase() || null;
   const search = options?.q?.trim().toLowerCase().slice(0, 120) || null;
 
-  const base = buildFullDossierPayload();
+  const base = buildFullDossierPayload(options?.educationDegree);
 
   const matchesSearch = (blob: string) =>
     !search || blob.toLowerCase().includes(search);
