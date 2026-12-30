@@ -59,7 +59,14 @@ for (const req of [
   "src/app/brief/page.tsx",
   "src/app/resume/page.tsx",
   "src/app/llms.txt/route.ts",
+  "src/app/llms-full.txt/route.ts",
+  "src/app/feed.xml/route.ts",
+  "src/app/contact.vcf/route.ts",
   "src/app/api/dossier/route.ts",
+  "src/app/api/health/route.ts",
+  "src/app/api/projects/[slug]/route.ts",
+  "src/app/api/rag/route.ts",
+  "src/app/api/match/route.ts",
   "src/app/sitemap.ts",
   "src/app/robots.ts",
 ]) {
@@ -99,6 +106,32 @@ for (const m of logoMatches) {
 // 7. Ensure retired domain does not regress as primary siteUrl
 if (portfolioData.includes('siteUrl: "https://ayushtiwari.tech"')) {
   errors.push("SITE.siteUrl regressed to retired domain ayushtiwari.tech — keep https://ayushtiwari.cv.");
+}
+
+// 8. Ensure project slugs and OSS repo entries are unique
+const slugMatches = [...portfolioData.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+const seenSlugs = new Set();
+for (const slug of slugMatches) {
+  if (seenSlugs.has(slug)) {
+    errors.push(`Duplicate project slug in portfolio.ts: ${slug}`);
+  }
+  seenSlugs.add(slug);
+}
+
+const repoMatches = [...portfolioData.matchAll(/repo:\s*"([^"]+)"/g)].map((m) => m[1]);
+const seenRepos = new Set();
+for (const repo of repoMatches) {
+  if (seenRepos.has(repo)) {
+    errors.push(`Duplicate OSS repo entry in portfolio.ts: ${repo}`);
+  }
+  seenRepos.add(repo);
+}
+
+const repoUrlMatches = [...portfolioData.matchAll(/repoUrl:\s*"([^"]+)"/g)].map((m) => m[1]);
+for (const repoUrl of repoUrlMatches) {
+  if (!repoUrl.startsWith("https://")) {
+    errors.push(`Non-HTTPS repoUrl in portfolio.ts: ${repoUrl}`);
+  }
 }
 
 console.log(`Scanned ${srcFiles.length} source files.`);
