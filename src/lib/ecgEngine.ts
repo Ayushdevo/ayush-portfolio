@@ -62,12 +62,24 @@ export const ECG_SCENARIOS: EcgScenario[] = [
   },
 ];
 
+export interface EcgSignalStats {
+  min: number;
+  max: number;
+  mean: number;
+  std: number;
+  range: number;
+}
+
 export interface EcgAnalysis {
   samples: number[];
   sampleRateHz: number;
   peaks: number[];
   threshold: number;
   estimatedBpm: number | null;
+  rrIntervalsMs: number[];
+  hrvSdnnMs: number | null;
+  hrvRmssdMs: number | null;
+  signalStats: EcgSignalStats;
   httpStatus: 200 | 400;
   statusMessage: string;
   validationChecks: {
@@ -153,6 +165,21 @@ export function analyzeSyntheticEcg(
     },
   ];
 
+  const signalMean =
+    samples.length > 0 ? samples.reduce((a, b) => a + b, 0) / samples.length : 0;
+  const signalVariance =
+    samples.length > 0
+      ? samples.reduce((a, b) => a + (b - signalMean) * (b - signalMean), 0) /
+        samples.length
+      : 0;
+  const signalStats: EcgSignalStats = {
+    min: Number(minVal.toFixed(4)),
+    max: Number(maxVal.toFixed(4)),
+    mean: Number(signalMean.toFixed(4)),
+    std: Number(Math.sqrt(signalVariance).toFixed(4)),
+    range: Number(signalRange.toFixed(4)),
+  };
+
   if (!hasMinSamples || !allFinite || !hasVariance) {
     const failReason = !hasMinSamples
       ? `Rejected: ${samples.length} samples provided; CardioSense requires at least 400 finite numeric samples.`
@@ -163,6 +190,10 @@ export function analyzeSyntheticEcg(
       peaks: [],
       threshold: 0,
       estimatedBpm: null,
+      rrIntervalsMs: [],
+      hrvSdnnMs: null,
+      hrvRmssdMs: null,
+      signalStats,
       httpStatus: 400,
       statusMessage: failReason,
       validationChecks,
@@ -199,14 +230,37 @@ export function analyzeSyntheticEcg(
   }
 
   let estimatedBpm: number | null = null;
+  const rrIntervalsMs: number[] = [];
+  let hrvSdnnMs: number | null = null;
+  let hrvRmssdMs: number | null = null;
   if (peaks.length >= 2) {
     const intervals: number[] = [];
     for (let i = 1; i < peaks.length; i++) {
-      intervals.push((peaks[i] - peaks[i - 1]) / sampleRateHz);
+      const sec = (peaks[i] - peaks[i - 1]) / sampleRateHz;
+      intervals.push(sec);
+      rrIntervalsMs.push(Math.round(sec * 1000));
     }
     const avgInterval =
       intervals.reduce((a, b) => a + b, 0) / intervals.length;
     estimatedBpm = Math.round(60 / avgInterval);
+
+    if (rrIntervalsMs.length >= 2) {
+      const rrMean =
+        rrIntervalsMs.reduce((a, b) => a + b, 0) / rrIntervalsMs.length;
+      const rrVar =
+        rrIntervalsMs.reduce((a, b) => a + (b - rrMean) * (b - rrMean), 0) /
+        rrIntervalsMs.length;
+      hrvSdnnMs = Number(Math.sqrt(rrVar).toFixed(2));
+
+      let sumSqDiff = 0;
+      for (let i = 1; i < rrIntervalsMs.length; i++) {
+        const diff = rrIntervalsMs[i] - rrIntervalsMs[i - 1];
+        sumSqDiff += diff * diff;
+      }
+      hrvRmssdMs = Number(
+        Math.sqrt(sumSqDiff / (rrIntervalsMs.length - 1)).toFixed(2)
+      );
+    }
   }
 
   const patternLabel =
@@ -224,6 +278,10 @@ export function analyzeSyntheticEcg(
     peaks,
     threshold: mean + threshold * std,
     estimatedBpm,
+    rrIntervalsMs,
+    hrvSdnnMs,
+    hrvRmssdMs,
+    signalStats,
     httpStatus: 200,
     statusMessage: `HTTP 200 · ${peaks.length} R-peaks detected across ${(
       count / sampleRateHz
