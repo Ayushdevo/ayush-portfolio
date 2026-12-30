@@ -571,3 +571,54 @@ export function runRagQuery(
     answerSentences,
   };
 }
+
+export interface RagCorpusStats {
+  chunkCount: number;
+  vocabularySize: number;
+  totalApproxTokens: number;
+  avgChunkTokens: number;
+  chunksByType: Record<KnowledgeChunk["sourceType"], number>;
+}
+
+export function getRagCorpusStats(): RagCorpusStats {
+  const chunksByType: Record<KnowledgeChunk["sourceType"], number> = {
+    Experience: 0,
+    Project: 0,
+    "Open Source": 0,
+    Profile: 0,
+  };
+  let totalApproxTokens = 0;
+  for (const chunk of CHUNKS) {
+    chunksByType[chunk.sourceType] += 1;
+    totalApproxTokens += chunk.approxTokens;
+  }
+  return {
+    chunkCount: CHUNKS.length,
+    vocabularySize: DF.size,
+    totalApproxTokens,
+    avgChunkTokens: Math.round(totalApproxTokens / Math.max(1, CHUNKS.length)),
+    chunksByType,
+  };
+}
+
+export interface RagTraceEntry {
+  chunkId: string;
+  sourceTitle: string;
+  bm25Rank: number | null;
+  semanticRank: number | null;
+  rrfScore: number;
+  activeScore: number;
+  matchedTermsCount: number;
+}
+
+export function summarizeRagTrace(result: RagResult): RagTraceEntry[] {
+  return result.retrieved.map((r) => ({
+    chunkId: r.chunk.id,
+    sourceTitle: r.chunk.sourceTitle,
+    bm25Rank: r.bm25Rank,
+    semanticRank: r.semanticRank,
+    rrfScore: Number(r.rrfScore.toFixed(5)),
+    activeScore: Number(r.activeScore.toFixed(5)),
+    matchedTermsCount: r.matchedTerms.length,
+  }));
+}
