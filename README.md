@@ -26,8 +26,15 @@ npm run build            # Production Next.js build
 ### AI-Agent & Machine-Readable Endpoints
 
 - **`/llms.txt`** — Structured plain-text dossier following the `llmstxt.org` convention so AI assistants accurately summarize your work without hallucinating.
-- **`/api/dossier`** — Read-only JSON API exposing your profile, internships, eval taxonomy, projects, and OSS ledger (`curl <your-domain>/api/dossier`).
-- **`/resume`** — Single-click role-tailored Resume Generator (**AI/LLM Engineer**, **AI & Data Consultant**, **Data Scientist/ML**) with PDF print, LaTeX (`.tex`), Markdown (`.md`), and ATS plain-text copy.
+- **`/llms-full.txt`** — Expanded plain-text dossier including full case-study architecture, engineering rigor, results, and known limitations.
+- **`/api/dossier`** — Read-only JSON API supporting `?section=`, `?category=`, and `?q=` filters (`curl <your-domain>/api/dossier?section=projects`).
+- **`/api/health`** — Health and live corpus statistics endpoint (portfolio counts + RAG index stats).
+- **`/api/projects/[slug]`** — Single case-study JSON endpoint with `404` handling.
+- **`/api/rag?q=...&mode=hybrid&topK=3`** — Read-only Hybrid RAG (BM25 + RRF) retrieval & trace endpoint.
+- **`/api/match?q=...`** — Read-only job description & role alignment endpoint.
+- **`/feed.xml`** — RSS 2.0 feed listing case studies and upstream open-source contributions.
+- **`/contact.vcf`** — Downloadable RFC 6350 vCard for instant recruiter contact import.
+- **`/resume`** — Single-click role-tailored Resume Generator (**AI/LLM Engineer**, **AI & Data Consultant**, **Data Scientist/ML**) with PDF print, LaTeX (`.tex`), Markdown (`.md`), JSON Resume (`.json`), and ATS plain-text copy.
 - **`/brief`** — Print-optimized 1-page Executive Dossier for forwarding to hiring leaders.
 - **`.github/workflows/ci.yml`** — GitHub Actions CI running lint, typecheck, engine unit tests, portfolio audit, and production build on every push & PR.
 
@@ -46,11 +53,9 @@ All bio copy, target roles, projects, case studies, open-source contributions, c
 
 ### Before Deploying (Quick Checklist)
 
-1. **Add your resume PDF:** Place your latest resume at `public/resume.pdf` so the **Resume** button in the header and hero downloads cleanly.
-2. **Confirm education & experience:** Check `EXPERIENCE_NOTE` in `src/data/portfolio.ts` (exact degree title, graduation year, and any internships/research roles).
-3. **Verify external PR links:** Update `google-deepmind/optax`, `evidentlyai/evidently`, and any other OSS entries in `OPEN_SOURCE_CONTRIBUTIONS` with exact PR URLs so recruiters can click straight to merged code.
-4. **Update domain:** Set `SITE.siteUrl` in `src/data/portfolio.ts` to your new live domain (used by Open Graph metadata, `sitemap.xml`, and `robots.txt`).
-5. **Remove `README.md` / draft notes:** Make sure no placeholder comments remain in `src/data/portfolio.ts`.
+1. **Confirm education & experience:** Check `EXPERIENCE_NOTE` in `src/data/portfolio.ts` (exact degree title, graduation year, and internships/research roles).
+2. **Verify external PR links:** Keep `OPEN_SOURCE_CONTRIBUTIONS` in `src/data/portfolio.ts` updated with exact merged PR URLs.
+3. **Update domain if changed:** Keep `SITE.siteUrl` in `src/data/portfolio.ts` aligned with your live domain (used across Open Graph metadata, `sitemap.xml`, `robots.txt`, `feed.xml`, `llms.txt`, and `/api/dossier`).
 
 ## Sunsetting `ayushtiwari.tech`
 
