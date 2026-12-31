@@ -257,6 +257,7 @@ export const PROJECTS: Project[] = [
       "Paired Population Stability Index (magnitude) with two-sample Kolmogorov-Smirnov tests (statistical significance) so teams distinguish noise from operationally meaningful shift.",
       "Separated hard retraining threshold triggers from the composite health score — allowing REVIEW / RETRAIN alerts even when the aggregate score sits in WATCH.",
       "Built robustness unit tests covering sanitization, KS drift computation, and SHAP root-cause ranking.",
+      "Centralized 333 validated Pydantic v2 configuration settings across 16 sections with 9 built-in profiles, JSON/YAML/TOML + JSON Schema export, SENTINELML_* env overrides, CLI tooling, and green Python 3.12–3.14 CI (including the /ready feature-schema fix).",
     ],
     architecture: [
       { stage: "01 · Baseline", detail: "Reference dataset → XGBoost classifier", tag: "Model" },
@@ -316,6 +317,7 @@ export const PROJECTS: Project[] = [
       "Fixed plot MIME mismatches, CMYK image conversion edge cases, and figure cleanup paths so Matplotlib figures are released even when layout or drawing fails.",
       "Exposed a clean JSON API (/api/analyze) returning structured HTTP 400/413/500 errors without leaking internal file paths or stack traces; full details stay in server logs.",
       "Configured single-worker Gunicorn deployment to hold one copy of the CNN in memory and shipped a synthetic demo CSV generator so no personal ECG data is required to test.",
+      "Added centralized CardioSenseConfig with CARDIOSENSE_* env overrides and upgraded scripts/check_ecg_csv.py with --json summary statistics and configurable sampling-rate validation.",
     ],
     architecture: [
       { stage: "01 · Upload", detail: "Header-bearing CSV (≤10 MB, 1 file)", tag: "HTTP POST" },
